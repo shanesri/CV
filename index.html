@@ -400,11 +400,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .sx-js .sx-r{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.1,1);}
   .sx-js .sx-r.in{opacity:1;transform:none;}
 
-  /* images: print grayscale -> colour on hover */
-  @media(hover:hover){
-    .pc-figure img,.cc-media img,.bc-media img,.about-photo{filter:grayscale(1) contrast(1.04);transition:filter .5s ease,opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1);}
-    .pc-figure:hover img,.cc:hover .cc-media img,.blog-card:hover .bc-media img,.about-media:hover .about-photo{filter:none;}
-  }
+  /* images: full colour; an orange frame traces in from opposite corners on hover */
+  .pc-figure:after,.cc-media:after,.bc-media:after,.about-media:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+    background:linear-gradient(var(--accent),var(--accent)) left top/0 3px no-repeat,
+               linear-gradient(var(--accent),var(--accent)) left top/3px 0 no-repeat,
+               linear-gradient(var(--accent),var(--accent)) right bottom/0 3px no-repeat,
+               linear-gradient(var(--accent),var(--accent)) right bottom/3px 0 no-repeat;
+    transition:background-size .55s cubic-bezier(.7,0,.2,1);}
+  .pc-figure:hover:after,.cc:hover .cc-media:after,.cc.open .cc-media:after,.blog-card:hover .bc-media:after,.blog-card.open .bc-media:after,.about-media:hover:after{
+    background-size:100% 3px,3px 100%,100% 3px,3px 100%;}
+  @media(prefers-reduced-motion:reduce){.pc-figure:after,.cc-media:after,.bc-media:after,.about-media:after{transition:none;}}
 
   /* chips: square tags, marker shape = category */
   .chip{border-radius:0;background:transparent;border:1px solid var(--hair);font-size:12px;color:var(--ink);}
@@ -1236,7 +1241,7 @@ document.addEventListener('DOMContentLoaded', () => {
   var ctx=c.getContext('2d'), dpr=Math.min(window.devicePixelRatio||1,2), W=0,H=0;
   function resize(){ W=innerWidth; H=innerHeight; c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0); }
   resize(); addEventListener('resize',resize);
-  var candles=[], lastX=null,lastY=null,lastT=0, GREEN='#111111', RED='#E4471B', LIFE=1500;
+  var candles=[], lastX=null,lastY=null,lastT=0, GREEN='#16A34A', RED='#DC2626', LIFE=1500;
   addEventListener('mousemove',function(e){
     var now=performance.now();
     if(lastX!=null && now-lastT>=80){
@@ -1254,7 +1259,7 @@ document.addEventListener('DOMContentLoaded', () => {
       var a=(1-age/LIFE)*0.85, col=k.up?GREEN:RED, bh=k.h;
       ctx.globalAlpha=a; ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=1;
       ctx.beginPath(); ctx.moveTo(k.x,k.y-bh*0.8); ctx.lineTo(k.x,k.y+bh*0.8); ctx.stroke();
-      if(k.up){ ctx.fillStyle='#fff'; ctx.fillRect(k.x-2.5,k.y-bh/2,5,bh); ctx.strokeRect(k.x-2.5,k.y-bh/2,5,bh); } else { ctx.fillRect(k.x-2.5,k.y-bh/2,5,bh); }
+      ctx.fillRect(k.x-2.5,k.y-bh/2,5,bh);
     }
     ctx.globalAlpha=1; requestAnimationFrame(frame);
   })(performance.now());
@@ -1371,18 +1376,22 @@ document.addEventListener('DOMContentLoaded', function(){
   }, true);
   // drag-to-scroll the .tl-shots image strips (hidden scrollbar → mouse can't grab otherwise)
   var down=false, strip=null, sx=0, sl=0;
+  // move/up are tracked on window so the drag keeps working after the mouse leaves the card
   exp.addEventListener('pointerdown', function(e){
+    if(e.pointerType!=='mouse') return; // touch uses native swipe
     var s=e.target.closest('.tl-shots'); if(!s) return;
+    e.preventDefault(); // stop text selection from hijacking the drag
     down=true; strip=s; sx=e.clientX; sl=s.scrollLeft; s.classList.add('grabbing');
-    try{ s.setPointerCapture(e.pointerId); }catch(err){}
+    document.body.style.userSelect='none';
   });
-  exp.addEventListener('pointermove', function(e){
+  window.addEventListener('pointermove', function(e){
     if(!down||!strip) return;
     strip.scrollLeft = sl - (e.clientX - sx);
   });
-  function up(){ if(strip) strip.classList.remove('grabbing'); down=false; strip=null; }
-  exp.addEventListener('pointerup', up);
-  exp.addEventListener('pointercancel', up);
+  function up(){ if(strip) strip.classList.remove('grabbing'); down=false; strip=null; document.body.style.userSelect=''; }
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  window.addEventListener('blur', up);
   exp.addEventListener('dragstart', function(e){ if(e.target.closest('.tl-shots')) e.preventDefault(); });
 })();
 /* ---- Certifications: click to reveal description + show all / less ---- */
