@@ -1201,7 +1201,16 @@ document.addEventListener('DOMContentLoaded', () => {
       var px = q.c>=1000 ? q.c.toLocaleString(undefined,{maximumFractionDigits:0}) : q.c.toLocaleString(undefined,{maximumFractionDigits:2});
       return '<span class="tk"><b>'+it.l+'</b> '+px+' <em class="'+cls+'">'+sign+chg.toFixed(2)+'%</em></span>';
     }).join('');
+    var ts = 0; Object.keys(map).forEach(function(k){ if(map[k] && map[k].t > ts) ts = map[k].t; });
+    var asof = ts ? new Date(ts*1000).toLocaleString('en-GB',{timeZone:'America/New_York',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}) + ' NY' : '';
+    var tag = '<span class="tk"><b style="color:var(--accent)">'+(usOpen()?'US OPEN':'US CLOSED')+'</b>'+(asof?' as of '+asof:'')+'</span>';
+    html = tag + html;
     track.innerHTML = html + html; // duplicate for seamless loop
+  }
+  function usOpen(){
+    var ny = new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
+    var d = ny.getDay(), m = ny.getHours()*60 + ny.getMinutes();
+    return d>0 && d<6 && m>=570 && m<960; // Mon-Fri 09:30-16:00 NY (holidays not handled)
   }
   if(!KEY){ return; } // no key -> leave the static markup already in the HTML
   function load(){
@@ -1214,7 +1223,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }).catch(function(){/* keep static fallback */});
   }
   load();
-  setInterval(function(){ if(!document.hidden) load(); }, 21600000);
+  // refresh every 60s while the US market is open; prices don't move when it's closed
+  setInterval(function(){ if(!document.hidden && usOpen()) load(); }, 60000);
 })();
 </script>
 <script>
