@@ -1212,6 +1212,7 @@ document.addEventListener('DOMContentLoaded', () => {
     var d = ny.getDay(), m = ny.getHours()*60 + ny.getMinutes();
     return d>0 && d<6 && m>=570 && m<960; // Mon-Fri 09:30-16:00 NY (holidays not handled)
   }
+  var last = {};
   if(!KEY){ return; } // no key -> leave the static markup already in the HTML
   function load(){
     Promise.all(items.map(function(it){
@@ -1219,7 +1220,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(function(r){return r.ok?r.json():null;}).then(function(j){return {s:it.s,q:j};})
         .catch(function(){return {s:it.s,q:null};});
     })).then(function(res){
-      var map={}; res.forEach(function(x){map[x.s]=x.q;}); render(map);
+      res.forEach(function(x){ if(x.q && x.q.c) last[x.s]=x.q; }); render(last); // keep last good quote if a call fails / rate-limited
     }).catch(function(){/* keep static fallback */});
   }
   load();
