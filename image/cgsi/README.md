@@ -9,7 +9,7 @@ Images for the "Now at CGSI" section of shanesri.com. One folder per block:
 | `ainotes/` | AI-powered Notes |
 | `research/` | Product research (Stock Battle, CBT Share, Monthly ETF, …) |
 | `training/` | Training |
-| `events/` | Events |
+| `events/` | "In the room" photo band (3:2, 1200x800) |
 | `other/` | Also on the desk |
 
 File names: `<type>-<subject>-<yyyy-mm>.webp` (date left off when unknown).

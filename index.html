@@ -543,6 +543,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media(max-width:900px){.cg-other ul{grid-template-columns:1fr;}}
   .cg-req{margin:28px 0 0;font-size:13.5px;color:var(--muted);}
   .cg-req a{color:var(--accent);border-bottom:1px solid var(--accent);}
+  .cg-room{margin-top:40px;}
+  .cg-room-grid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;margin-top:4px;}
+  .cg-photo{margin:0;position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--hair);}
+  .cg-photo.big{grid-row:1 / span 2;aspect-ratio:3/2;}
+  .cg-photo img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:transform .6s cubic-bezier(.2,.7,.2,1);}
+  .cg-photo:hover img{transform:scale(1.03);}
+  @media(max-width:720px){.cg-room-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}.cg-photo.big{grid-column:1 / span 2;grid-row:auto;}.cg-photo:not(.big){aspect-ratio:3/2;}}
   @media(prefers-reduced-motion:reduce){
     .hero-grid i,.hero-name .ln>span,.hero-copy,.hero-id-tenure .dot{animation:none!important;}
     .sx-js .section-head h2{color:var(--ink);}
@@ -630,12 +637,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="cg-col">
         <h3><span class="cg-k">Events</span>Golden Hour seminar</h3>
         <p>Organised Golden Hour, a gold-futures seminar at SET. Attended global market briefings at LSEG, Nasdaq and Bloomberg.</p>
-        <div class="cg-shots" data-key="events"></div>
       </div>
       <div class="cg-col">
         <h3><span class="cg-k">Platform</span>Launch testing</h3>
         <p>Wrote UAT test scripts for the offshore derivatives service and US extended-hours (Nasdaq 23/5) trading, launching 7 Dec 2026. Back-up writer for the desk&rsquo;s Daily Global Market report.</p>
         
+      </div>
+    </div>
+
+    <div class="cg-room">
+      <span class="cg-k">In the room</span>
+      <div class="cg-room-grid">
+        <figure class="cg-photo big"><img src="image/cgsi/events/golden-hour-seminar-set-2026-11.webp" alt="Golden Hour seminar stage at SET" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption class="cg-cap">Golden Hour gold-futures seminar at SET &middot; Nov 2026</figcaption></figure>
+        <figure class="cg-photo"><img src="image/cgsi/events/bloomberg-global-policy-series.webp" alt="At Bloomberg Global Policy Series" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption class="cg-cap">Bloomberg Global Policy Series</figcaption></figure>
+        <figure class="cg-photo"><img src="image/cgsi/events/nasdaq-briefing-tokenization.webp" alt="Nasdaq briefing on tokenization" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption class="cg-cap">Nasdaq briefing: tokenization</figcaption></figure>
       </div>
     </div>
 
@@ -1525,7 +1540,7 @@ document.addEventListener('DOMContentLoaded', function(){
     h.insertBefore(idx, h.firstChild);
   });
   function arm(){
-    var sel = '.lead-c,.cg-stats,.cg-col,.cg-other,.about-grid,.pcarousel,.tl-row,.cc,.blog-card,.contact-links,.li-wrap';
+    var sel = '.lead-c,.cg-stats,.cg-col,.cg-room,.cg-other,.about-grid,.pcarousel,.tl-row,.cc,.blog-card,.contact-links,.li-wrap';
     var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.classList.contains('sx-r');});
     els.forEach(function(e){
       e.classList.add('sx-r');
@@ -1604,10 +1619,8 @@ var CGSI_SHOTS = {   // file in image/cgsi/<key>/ + '|' + caption
               'ai-notes-t-head-ipo-qa-2026-11.webp|AI Notes: news lead + AI Q&A'],
   research:  ['stock-battle-ttwo-vs-rblx.webp|Stock Battle: Take-Two vs Roblox',
               'cbt-share-one-stock-moves-market.webp|CBT Share: one stock, a whole market',
-              'monthly-etf-semiconductors-2026-07.webp|Monthly ETF: semiconductors · Jul 2026',
-              'anthropic-ipo-launch-2026-11.webp|Anthropic IPO on CGSI app · Nov 2026'],
+              'monthly-etf-semiconductors-2026-07.webp|Monthly ETF: semiconductors · Jul 2026'],
   training:  [],
-  events:    [],
   other:     []
 };
 (function(){
