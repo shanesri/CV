@@ -516,15 +516,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .cg-col{border-top:1px solid var(--ink);padding-top:14px;}
   @media(max-width:900px){.cg-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.cg-stat:nth-child(3){border-left:0;padding-left:0;}.cg-stat:nth-child(n+3){border-top:1px solid var(--hair);}.cg-cols{grid-template-columns:1fr;gap:22px;}}
 
-  .cg-shots{display:flex;gap:8px;overflow-x:auto;margin-top:14px;scrollbar-width:none;cursor:grab;}
-  .cg-shots::-webkit-scrollbar{display:none;}
+  .cg-shots{position:relative;margin-top:16px;width:100%;max-width:340px;}
   .cg-shots:empty{display:none;}
-  .cg-shots.grabbing{cursor:grabbing;}
-  .cg-shot{flex:none;height:180px;width:180px;border:1px solid var(--hair);background:var(--bg2);padding:0;margin:0;position:relative;overflow:hidden;}
-  .cg-shot img{height:100%;width:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;}
-  .cg-shot:hover{border-color:var(--ink);}
-  .cg-cols .cg-shot,.cg-other .cg-shot{height:200px;width:200px;}
-  @media(max-width:720px){.cg-shot,.cg-cols .cg-shot,.cg-other .cg-shot{height:150px;width:150px;}}
+  .cg-cols .cg-shots,.cg-other .cg-shots{max-width:380px;}
+  .cg-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--hair);}
+  .cg-track::-webkit-scrollbar{display:none;}
+  .cg-shot{flex:0 0 100%;aspect-ratio:1/1;margin:0;position:relative;scroll-snap-align:start;background:var(--bg2);overflow:hidden;}
+  .cg-shot img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;}
+  .cg-nav{position:absolute;top:calc(50% - 20px);width:40px;height:40px;background:var(--ink);color:#fff;border:0;font-size:16px;cursor:pointer;transition:background .2s;}
+  .cg-nav:hover{background:var(--accent);}
+  .cg-nav.pv{left:0;} .cg-nav.nx{right:0;}
+  .cg-count{position:absolute;top:8px;right:8px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:11px;padding:3px 7px;}
+  .cg-shots.cg-edit{display:flex;gap:8px;max-width:none;}
   .cg-ph{flex:none;width:180px;height:180px;border:1.5px dashed var(--faint);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--faint);padding:8px;line-height:1.4;}
 
   .cg-cap{position:absolute;left:0;right:0;bottom:0;background:rgba(17,17,17,.82);color:#fff;font-family:'Archivo';font-size:11.5px;line-height:1.3;padding:5px 8px;text-align:left;max-height:3.2em;overflow:hidden;}
@@ -1606,19 +1609,20 @@ var CGSI_SHOTS = {   // e.g. infocus: ['1.jpg', '2.jpg|Short caption on the imag
     var urls = files.map(function(f){ f = f.split('|')[0].trim(); return /^https?:/.test(f) ? f : 'image/cgsi/' + key + '/' + f; });
     function esc(t){ return t.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     if(!urls.length){
-      if(EDIT) box.innerHTML = [1,2,3].map(function(n){ return '<div class="cg-ph">image/cgsi/'+key+'/'+n+'.jpg</div>'; }).join('');
+      if(EDIT){ box.classList.add('cg-edit'); } if(EDIT) box.innerHTML = [1,2,3].map(function(n){ return '<div class="cg-ph">image/cgsi/'+key+'/'+n+'.jpg</div>'; }).join('');
       return;
     }
-    // thumbnails only, no zoom: work samples stay preview-size (full versions shared on request)
-    box.innerHTML = urls.map(function(u,i){ return '<figure class="cg-shot"><img src="'+u+'" alt="'+esc(caps[i])+'" loading="lazy" draggable="false" oncontextmenu="return false">'+(caps[i]?'<figcaption class="cg-cap">'+esc(caps[i])+'</figcaption>':'')+'</figure>'; }).join('');
-    var moved = false;
-    // mouse drag-to-scroll (keeps working outside the strip)
-    var down = false, sx = 0, sl = 0;
-    box.addEventListener('pointerdown', function(e){ if(e.pointerType!=='mouse') return; e.preventDefault();
-      down = true; moved = false; sx = e.clientX; sl = box.scrollLeft; box.classList.add('grabbing'); });
-    addEventListener('pointermove', function(e){ if(!down) return; var dx = e.clientX - sx;
-      if(Math.abs(dx) > 4) moved = true; box.scrollLeft = sl - dx; });
-    addEventListener('pointerup', function(){ if(down){ down = false; box.classList.remove('grabbing'); setTimeout(function(){ moved = false; }, 0); } });
+    // one image at a time with prev/next; no zoom (full versions shared on request)
+    var n = urls.length;
+    box.innerHTML = '<div class="cg-track">' + urls.map(function(u,i){ return '<figure class="cg-shot"><img src="'+u+'" alt="'+esc(caps[i])+'" loading="lazy" draggable="false" oncontextmenu="return false">'+(caps[i]?'<figcaption class="cg-cap">'+esc(caps[i])+'</figcaption>':'')+'</figure>'; }).join('') + '</div>'
+      + (n > 1 ? '<button class="cg-nav pv" aria-label="Previous image">&larr;</button><button class="cg-nav nx" aria-label="Next image">&rarr;</button><span class="cg-count">1 / '+n+'</span>' : '');
+    var track = box.querySelector('.cg-track'), count = box.querySelector('.cg-count'), idx = 0;
+    function go(i){ idx = (i + n) % n; track.scrollTo({left: idx * track.clientWidth, behavior: 'smooth'}); }
+    if(n > 1){
+      box.querySelector('.pv').onclick = function(){ go(idx - 1); };
+      box.querySelector('.nx').onclick = function(){ go(idx + 1); };
+      track.addEventListener('scroll', function(){ var i = Math.round(track.scrollLeft / track.clientWidth); if(i !== idx){ idx = i; } count.textContent = (i + 1) + ' / ' + n; }, {passive:true});
+    }
   });
 })();
 </script>
