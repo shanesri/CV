@@ -1592,11 +1592,17 @@ document.addEventListener('DOMContentLoaded', function(){
 /* ---- Now at CGSI: image strips (square 1:1, prepare at 1000x1000) ------
    Add images: upload files to image/cgsi/<key>/ in the repo, then list the
    file names below. Open shanesri.com/?edit to see empty slots + paths.     */
-var CGSI_SHOTS = {   // e.g. infocus: ['1.jpg', '2.jpg|Short caption on the image']
-  stockpick: ['1.webp|SpaceX (SPCX) · Nov 2026', '2.webp|Take-Two (TTWO) · Nov 2026', '3.webp|Bilibili (9626 HK) · Nov 2026'],
-  infocus:   ['1.webp|In Focus: Ark buys Anthropic (ANT US) · Nov 2026'],
-  ainotes:   ['1.webp|AI Notes: T-Head spin-off IPO · Nov 2026', '2.webp|AI Notes: news lead + AI Q&A'],
-  research:  [],
+var CGSI_SHOTS = {   // file in image/cgsi/<key>/ + '|' + caption
+  stockpick: ['stock-pick-spacex-spcx-2026-11.webp|SpaceX (SPCX) · Nov 2026',
+              'stock-pick-take-two-ttwo-2026-11.webp|Take-Two (TTWO) · Nov 2026',
+              'stock-pick-bilibili-9626hk-2026-11.webp|Bilibili (9626 HK) · Nov 2026'],
+  infocus:   ['in-focus-ark-buys-anthropic-2026-11.webp|In Focus: Ark buys Anthropic (ANT US) · Nov 2026'],
+  ainotes:   ['ai-notes-t-head-ipo-infographic-2026-11.webp|AI Notes: T-Head spin-off IPO · Nov 2026',
+              'ai-notes-t-head-ipo-qa-2026-11.webp|AI Notes: news lead + AI Q&A'],
+  research:  ['stock-battle-ttwo-vs-rblx.webp|Stock Battle: Take-Two vs Roblox',
+              'cbt-share-one-stock-moves-market.webp|CBT Share: one stock, a whole market',
+              'monthly-etf-semiconductors-2026-07.webp|Monthly ETF: semiconductors · Jul 2026',
+              'anthropic-ipo-launch-2026-11.webp|Anthropic IPO on CGSI app · Nov 2026'],
   training:  [],
   events:    [],
   other:     []
