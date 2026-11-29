@@ -498,6 +498,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .skill-group.sg-finance .chip{color:#fff;border-color:rgba(255,255,255,.28);font-size:13.5px;padding:9px 14px 9px 12px;}
   .skill-group.sg-finance .chip:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
   .skill-group:not(.sg-finance) .chip{font-size:11.5px;}
+
+  /* Now at CGSI */
+  .cg-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);}
+  .cg-stat{padding:22px 20px 24px;border-left:1px solid var(--hair);display:flex;flex-direction:column;gap:6px;}
+  .cg-stat:first-child{border-left:0;padding-left:0;}
+  .cg-num{font-family:'Archivo';font-weight:800;font-variation-settings:'wdth' 112;font-size:clamp(48px,6vw,92px);line-height:.9;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .cg-num:after{content:"+";color:var(--accent);}
+  .cg-lbl{font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px;}
+  .cg-sub{font-size:13px;color:var(--muted);line-height:1.45;}
+  .cg-note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin:10px 0 0;}
+  .cg-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px;}
+  .cg-col h3{font-family:'Archivo';font-weight:700;font-size:19px;letter-spacing:-.01em;margin:0 0 8px;}
+  .cg-k{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+  .cg-col p{font-size:14.5px;color:var(--muted);line-height:1.6;margin:0;}
+  .cg-col{border-top:1px solid var(--ink);padding-top:14px;}
+  @media(max-width:900px){.cg-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.cg-stat:nth-child(3){border-left:0;padding-left:0;}.cg-stat:nth-child(n+3){border-top:1px solid var(--hair);}.cg-cols{grid-template-columns:1fr;gap:22px;}}
   @media(prefers-reduced-motion:reduce){
     .hero-grid i,.hero-name .ln>span,.hero-copy,.hero-id-tenure .dot{animation:none!important;}
     .sx-js .section-head h2{color:var(--ink);}
@@ -561,6 +577,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 </div>
+</section>
+
+<!-- Now at CGSI -->
+<section id="cgsi" class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Now at CGSI</h2></div>
+    <p class="lead-c">Executive, Cross-Border Trading at CGS International Securities (Thailand), since May 2026. What the work looks like in numbers.</p>
+
+    <div class="cg-stats">
+      <div class="cg-stat"><b class="cg-num" data-per="day" data-rate="2">0</b><span class="cg-lbl">Stock picks</span><span class="cg-sub">Thai one-pagers on US &amp; HK stocks from CGSI and Raymond James research</span></div>
+      <div class="cg-stat"><b class="cg-num" data-per="day" data-rate="2">0</b><span class="cg-lbl">In Focus posts</span><span class="cg-sub">Single-stock news catalysts, fact-checked against live sources</span></div>
+      <div class="cg-stat"><b class="cg-num" data-per="day" data-rate="1">0</b><span class="cg-lbl">AI-powered Notes</span><span class="cg-sub">Daily macro &amp; market explainer for retail investors</span></div>
+      <div class="cg-stat"><b class="cg-num" data-per="week" data-rate="1">0</b><span class="cg-lbl">Product research</span><span class="cg-sub">Stock Battle, Monthly ETF picks, Weekly Offshore E-Bond, CBT Share</span></div>
+    </div>
+    <p class="cg-note">Running total, estimated conservatively from average output per working day since 1 May 2026. Updates itself daily.</p>
+
+    <div class="cg-cols">
+      <div class="cg-col">
+        <h3><span class="cg-k">Training</span>4 sessions &middot; ~400 attendees</h3>
+        <p>Internal training for Investment Consultants and marketing, ~100 per session: CME gold futures, offshore e-bonds, the Australian market, and the AI semiconductor supply chain.</p>
+      </div>
+      <div class="cg-col">
+        <h3><span class="cg-k">Events</span>Golden Hour seminar</h3>
+        <p>Organised a gold-futures seminar covering TFEX and CME gold. Attended global market briefings at LSEG, Nasdaq and Bloomberg.</p>
+      </div>
+      <div class="cg-col">
+        <h3><span class="cg-k">Platform</span>Launch testing</h3>
+        <p>Wrote UAT test scripts for the offshore derivatives service and US extended-hours (Nasdaq 23/5) trading, launching 7 Dec 2026. Back-up writer for the desk&rsquo;s Daily Global Market report.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- Latest on LinkedIn -->
@@ -1434,7 +1481,7 @@ document.addEventListener('DOMContentLoaded', function(){
     h.insertBefore(idx, h.firstChild);
   });
   function arm(){
-    var sel = '.lead-c,.about-grid,.pcarousel,.tl-row,.cc,.blog-card,.contact-links,.li-wrap';
+    var sel = '.lead-c,.cg-stats,.cg-col,.about-grid,.pcarousel,.tl-row,.cc,.blog-card,.contact-links,.li-wrap';
     var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.classList.contains('sx-r');});
     els.forEach(function(e){
       e.classList.add('sx-r');
@@ -1464,6 +1511,39 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll); } }, {passive:true});
   addEventListener('resize', onScroll); onScroll();
+})();
+</script>
+
+<script>
+/* ---- Now at CGSI: counters grow with working days, count up on scroll ---- */
+(function(){
+  var START = new Date(2026,4,1);          // 1 May 2026
+  var FACTOR = 0.92;                        // conservative: holidays + leave
+  function workdays(){
+    var d = new Date(START), now = new Date(), n = 0;
+    while(d <= now){ var w = d.getDay(); if(w>0 && w<6) n++; d.setDate(d.getDate()+1); }
+    return n;
+  }
+  var wd = workdays() * FACTOR, wk = wd / 5;
+  var nums = document.querySelectorAll('.cg-num');
+  nums.forEach(function(el){
+    var base = el.getAttribute('data-per')==='week' ? wk : wd;
+    var raw = base * parseFloat(el.getAttribute('data-rate')), step = raw < 100 ? 5 : 10;
+    var v = Math.floor(raw / step) * step; // round down
+    el.setAttribute('data-target', Math.max(v,0));
+  });
+  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function run(el){
+    var t = +el.getAttribute('data-target');
+    if(reduce){ el.textContent = t; return; }
+    var t0 = null, dur = 1600;
+    function step(ts){ if(!t0) t0 = ts; var p = Math.min(1,(ts-t0)/dur), e = 1-Math.pow(1-p,4);
+      el.textContent = Math.round(t*e); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if(!('IntersectionObserver' in window)){ nums.forEach(run); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ run(en.target); io.unobserve(en.target); } }); }, {threshold:.4});
+  nums.forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
