@@ -356,7 +356,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   /* hero: flush-left poster */
   .hero{align-items:flex-end;padding:64px 0 72px;}
-  .hero-grid{position:absolute;inset:0;z-index:0;pointer-events:none;max-width:var(--maxw);margin:0 auto;padding:0 22px;display:grid;grid-template-columns:repeat(12,1fr);}
+  .container{padding:0 clamp(20px,4.5vw,64px);}
+  .hero-grid{position:absolute;inset:0;z-index:0;pointer-events:none;max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,4.5vw,64px);display:grid;grid-template-columns:repeat(12,1fr);}
   .hero-grid i{border-left:1px solid var(--hair);transform-origin:top;animation:sxGrid 1.1s cubic-bezier(.7,0,.2,1) both;}
   .hero-grid i:last-child{border-right:1px solid var(--hair);}
   @keyframes sxGrid{from{transform:scaleY(0)}to{transform:scaleY(1)}}
@@ -531,6 +532,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .cg-lb button:hover{background:var(--accent);border-color:var(--accent);}
   .cg-lb .x{top:18px;right:18px;} .cg-lb .pv{left:18px;top:50%;} .cg-lb .nx{right:18px;top:50%;}
   .cg-lb .ct{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-family:var(--mono);font-size:12px;}
+
+  .cg-cap{position:absolute;left:0;right:0;bottom:0;background:rgba(17,17,17,.82);color:#fff;font-family:'Archivo';font-size:11.5px;line-height:1.3;padding:5px 8px;text-align:left;max-height:3.2em;overflow:hidden;}
+  .cg-other{margin-top:44px;border-top:2px solid var(--ink);padding-top:16px;}
+  .cg-other h3{font-family:'Archivo';font-weight:700;font-size:19px;letter-spacing:-.01em;margin:0 0 14px;}
+  .cg-other ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 36px;}
+  .cg-other li{font-size:14.5px;color:var(--muted);line-height:1.55;padding-left:18px;position:relative;}
+  .cg-other li:before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--accent);}
+  .cg-other li b{color:var(--ink);font-weight:600;}
+  @media(max-width:900px){.cg-other ul{grid-template-columns:1fr;}}
   @media(prefers-reduced-motion:reduce){
     .hero-grid i,.hero-name .ln>span,.hero-copy,.hero-id-tenure .dot{animation:none!important;}
     .sx-js .section-head h2{color:var(--ink);}
@@ -598,7 +608,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- Now at CGSI -->
 <section id="cgsi" class="section">
-  <div class="wrap">
+  <div class="container">
     <div class="section-head"><h2>Now at CGSI</h2></div>
     <p class="lead-c">Executive, Cross-Border Trading at CGS International Securities (Thailand), since May 2026. What the work looks like in numbers.</p>
 
@@ -608,7 +618,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="cg-stat"><b class="cg-num" data-per="day" data-rate="1">0</b><span class="cg-lbl">AI-powered Notes</span><span class="cg-sub">Daily macro &amp; market explainer for retail investors</span><div class="cg-shots" data-key="ainotes"></div></div>
       <div class="cg-stat"><b class="cg-num" data-per="week" data-rate="1">0</b><span class="cg-lbl">Product research</span><span class="cg-sub">Stock Battle, Monthly ETF picks, Weekly Offshore E-Bond, CBT Share</span><div class="cg-shots" data-key="research"></div></div>
     </div>
-    <p class="cg-note">Running total, estimated conservatively from average output per working day since 1 May 2026. Updates itself daily.</p>
 
     <div class="cg-cols">
       <div class="cg-col">
@@ -626,6 +635,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p>Wrote UAT test scripts for the offshore derivatives service and US extended-hours (Nasdaq 23/5) trading, launching 7 Dec 2026. Back-up writer for the desk&rsquo;s Daily Global Market report.</p>
         
       </div>
+    </div>
+
+    <div class="cg-other">
+      <h3><span class="cg-k">Also on the desk &middot; ~20% of time</span>Supporting the wider team</h3>
+      <ul>
+        <li><b>Back-office back-up</b> &mdash; maintaining the trading database and reconciling transactions.</li>
+        <li><b>Platform training</b> &mdash; teaching clients and Investment Consultants to use ProsperUS, CGSI&rsquo;s global trading platform.</li>
+        <li><b>Client visits</b> &mdash; platform demos and presentations for high-net-worth clients.</li>
+        <li><b>Vendor liaison</b> &mdash; working with the platform vendor to resolve trading-system issues.</li>
+        <li><b>Fund operations</b> &mdash; coordinating back-office documentation for CGSI&rsquo;s private fund and external institutional funds.</li>
+      </ul>
+      <div class="cg-shots" data-key="other"></div>
     </div>
   </div>
 </section>
@@ -1501,7 +1522,7 @@ document.addEventListener('DOMContentLoaded', function(){
     h.insertBefore(idx, h.firstChild);
   });
   function arm(){
-    var sel = '.lead-c,.cg-stats,.cg-col,.about-grid,.pcarousel,.tl-row,.cc,.blog-card,.contact-links,.li-wrap';
+    var sel = '.lead-c,.cg-stats,.cg-col,.cg-other,.about-grid,.pcarousel,.tl-row,.cc,.blog-card,.contact-links,.li-wrap';
     var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.classList.contains('sx-r');});
     els.forEach(function(e){
       e.classList.add('sx-r');
@@ -1571,20 +1592,21 @@ document.addEventListener('DOMContentLoaded', function(){
 /* ---- Now at CGSI: image strips ----------------------------------------
    Add images: upload files to image/cgsi/<key>/ in the repo, then list the
    file names below. Open shanesri.com/?edit to see empty slots + paths.     */
-var CGSI_SHOTS = {   // e.g. infocus: ['1.jpg','2.jpg']
+var CGSI_SHOTS = {   // e.g. infocus: ['1.jpg', '2.jpg|Short caption on the image']
   infocus:   [],
   ainotes:   [],
   research:  [],
   training:  [],
-  events:    []
+  events:    [],
+  other:     []
 };
 (function(){
   var EDIT = /[?&]edit\b/.test(location.search);
   var lb = document.createElement('div'); lb.className = 'cg-lb';
   lb.innerHTML = '<button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&larr;</button><img alt=""><button class="nx" aria-label="Next">&rarr;</button><span class="ct"></span>';
   document.body.appendChild(lb);
-  var lbImg = lb.querySelector('img'), lbCt = lb.querySelector('.ct'), cur = [], ci = 0;
-  function show(i){ ci = (i + cur.length) % cur.length; lbImg.src = cur[ci]; lbCt.textContent = (ci+1) + ' / ' + cur.length; }
+  var lbImg = lb.querySelector('img'), lbCt = lb.querySelector('.ct'), cur = [], curCaps = [], ci = 0;
+  function show(i){ ci = (i + cur.length) % cur.length; lbImg.src = cur[ci]; lbCt.textContent = (ci+1) + ' / ' + cur.length + (curCaps[ci] ? '  \u2014  ' + curCaps[ci] : ''); }
   function close(){ lb.classList.remove('on'); document.body.style.overflow=''; }
   lb.querySelector('.x').onclick = close;
   lb.querySelector('.pv').onclick = function(e){ e.stopPropagation(); show(ci-1); };
@@ -1595,15 +1617,17 @@ var CGSI_SHOTS = {   // e.g. infocus: ['1.jpg','2.jpg']
 
   document.querySelectorAll('.cg-shots').forEach(function(box){
     var key = box.getAttribute('data-key'), files = CGSI_SHOTS[key] || [];
-    var urls = files.map(function(f){ return /^https?:/.test(f) ? f : 'image/cgsi/' + key + '/' + f; });
+    var caps = files.map(function(f){ var k = f.indexOf('|'); return k < 0 ? '' : f.slice(k+1).trim(); });
+    var urls = files.map(function(f){ f = f.split('|')[0].trim(); return /^https?:/.test(f) ? f : 'image/cgsi/' + key + '/' + f; });
+    function esc(t){ return t.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     if(!urls.length){
       if(EDIT) box.innerHTML = [1,2,3].map(function(n){ return '<div class="cg-ph">image/cgsi/'+key+'/'+n+'.jpg</div>'; }).join('');
       return;
     }
-    box.innerHTML = urls.map(function(u,i){ return '<button class="cg-shot" data-i="'+i+'" aria-label="Open image '+(i+1)+'"><img src="'+u+'" alt="" loading="lazy"></button>'; }).join('');
+    box.innerHTML = urls.map(function(u,i){ return '<button class="cg-shot" data-i="'+i+'" aria-label="Open image '+(i+1)+'"><img src="'+u+'" alt="'+esc(caps[i])+'" loading="lazy">'+(caps[i]?'<span class="cg-cap">'+esc(caps[i])+'</span>':'')+'</button>'; }).join('');
     var moved = false;
     box.addEventListener('click', function(e){ var b = e.target.closest('.cg-shot'); if(!b || moved) return;
-      cur = urls; show(+b.getAttribute('data-i')); lb.classList.add('on'); document.body.style.overflow='hidden'; });
+      cur = urls; curCaps = caps; show(+b.getAttribute('data-i')); lb.classList.add('on'); document.body.style.overflow='hidden'; });
     // mouse drag-to-scroll (keeps working outside the strip)
     var down = false, sx = 0, sl = 0;
     box.addEventListener('pointerdown', function(e){ if(e.pointerType!=='mouse') return; e.preventDefault();
