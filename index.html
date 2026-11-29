@@ -506,7 +506,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .cg-stat:first-child{border-left:0;padding-left:0;}
   .cg-num{font-family:'Archivo';font-weight:800;font-variation-settings:'wdth' 112;font-size:clamp(48px,6vw,92px);line-height:.9;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;}
   .cg-num:after{content:"+";color:var(--accent);}
-  .cg-lbl{font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px;}
   .cg-sub{font-size:13px;color:var(--muted);line-height:1.45;}
   .cg-note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin:10px 0 0;}
   .cg-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px;}
@@ -520,18 +519,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .cg-shots::-webkit-scrollbar{display:none;}
   .cg-shots:empty{display:none;}
   .cg-shots.grabbing{cursor:grabbing;}
-  .cg-shot{flex:none;height:132px;border:1px solid var(--hair);background:var(--bg2);padding:0;cursor:zoom-in;position:relative;}
+  .cg-shot{flex:none;height:132px;border:1px solid var(--hair);background:var(--bg2);padding:0;margin:0;position:relative;overflow:hidden;}
   .cg-shot img{height:100%;width:auto;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;}
   .cg-shot:hover{border-color:var(--ink);}
   .cg-cols .cg-shot{height:150px;}
   .cg-ph{flex:none;width:150px;height:132px;border:1.5px dashed var(--faint);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--faint);padding:8px;line-height:1.4;}
-  .cg-lb{position:fixed;inset:0;z-index:200;background:rgba(17,17,17,.94);display:none;align-items:center;justify-content:center;}
-  .cg-lb.on{display:flex;}
-  .cg-lb img{max-width:min(92vw,1400px);max-height:84vh;display:block;background:#fff;}
-  .cg-lb button{position:absolute;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;font-family:var(--mono);font-size:14px;width:44px;height:44px;cursor:pointer;}
-  .cg-lb button:hover{background:var(--accent);border-color:var(--accent);}
-  .cg-lb .x{top:18px;right:18px;} .cg-lb .pv{left:18px;top:50%;} .cg-lb .nx{right:18px;top:50%;}
-  .cg-lb .ct{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-family:var(--mono);font-size:12px;}
 
   .cg-cap{position:absolute;left:0;right:0;bottom:0;background:rgba(17,17,17,.82);color:#fff;font-family:'Archivo';font-size:11.5px;line-height:1.3;padding:5px 8px;text-align:left;max-height:3.2em;overflow:hidden;}
   .cg-other{margin-top:44px;border-top:2px solid var(--ink);padding-top:16px;}
@@ -541,6 +533,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .cg-other li:before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--accent);}
   .cg-other li b{color:var(--ink);font-weight:600;}
   @media(max-width:900px){.cg-other ul{grid-template-columns:1fr;}}
+  .cg-req{margin:28px 0 0;font-size:13.5px;color:var(--muted);}
+  .cg-req a{color:var(--accent);border-bottom:1px solid var(--accent);}
   @media(prefers-reduced-motion:reduce){
     .hero-grid i,.hero-name .ln>span,.hero-copy,.hero-id-tenure .dot{animation:none!important;}
     .sx-js .section-head h2{color:var(--ink);}
@@ -648,6 +642,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </ul>
       <div class="cg-shots" data-key="other"></div>
     </div>
+    <p class="cg-req">Previews only. Full work samples are available on request &mdash; <a href="#contact">get in touch</a>.</p>
   </div>
 </section>
 
@@ -1602,19 +1597,6 @@ var CGSI_SHOTS = {   // e.g. infocus: ['1.jpg', '2.jpg|Short caption on the imag
 };
 (function(){
   var EDIT = /[?&]edit\b/.test(location.search);
-  var lb = document.createElement('div'); lb.className = 'cg-lb';
-  lb.innerHTML = '<button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&larr;</button><img alt=""><button class="nx" aria-label="Next">&rarr;</button><span class="ct"></span>';
-  document.body.appendChild(lb);
-  var lbImg = lb.querySelector('img'), lbCt = lb.querySelector('.ct'), cur = [], curCaps = [], ci = 0;
-  function show(i){ ci = (i + cur.length) % cur.length; lbImg.src = cur[ci]; lbCt.textContent = (ci+1) + ' / ' + cur.length + (curCaps[ci] ? '  \u2014  ' + curCaps[ci] : ''); }
-  function close(){ lb.classList.remove('on'); document.body.style.overflow=''; }
-  lb.querySelector('.x').onclick = close;
-  lb.querySelector('.pv').onclick = function(e){ e.stopPropagation(); show(ci-1); };
-  lb.querySelector('.nx').onclick = function(e){ e.stopPropagation(); show(ci+1); };
-  lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
-  addEventListener('keydown', function(e){ if(!lb.classList.contains('on')) return;
-    if(e.key==='Escape') close(); if(e.key==='ArrowLeft') show(ci-1); if(e.key==='ArrowRight') show(ci+1); });
-
   document.querySelectorAll('.cg-shots').forEach(function(box){
     var key = box.getAttribute('data-key'), files = CGSI_SHOTS[key] || [];
     var caps = files.map(function(f){ var k = f.indexOf('|'); return k < 0 ? '' : f.slice(k+1).trim(); });
@@ -1624,10 +1606,9 @@ var CGSI_SHOTS = {   // e.g. infocus: ['1.jpg', '2.jpg|Short caption on the imag
       if(EDIT) box.innerHTML = [1,2,3].map(function(n){ return '<div class="cg-ph">image/cgsi/'+key+'/'+n+'.jpg</div>'; }).join('');
       return;
     }
-    box.innerHTML = urls.map(function(u,i){ return '<button class="cg-shot" data-i="'+i+'" aria-label="Open image '+(i+1)+'"><img src="'+u+'" alt="'+esc(caps[i])+'" loading="lazy">'+(caps[i]?'<span class="cg-cap">'+esc(caps[i])+'</span>':'')+'</button>'; }).join('');
+    // thumbnails only, no zoom: work samples stay preview-size (full versions shared on request)
+    box.innerHTML = urls.map(function(u,i){ return '<figure class="cg-shot"><img src="'+u+'" alt="'+esc(caps[i])+'" loading="lazy" draggable="false" oncontextmenu="return false">'+(caps[i]?'<figcaption class="cg-cap">'+esc(caps[i])+'</figcaption>':'')+'</figure>'; }).join('');
     var moved = false;
-    box.addEventListener('click', function(e){ var b = e.target.closest('.cg-shot'); if(!b || moved) return;
-      cur = urls; curCaps = caps; show(+b.getAttribute('data-i')); lb.classList.add('on'); document.body.style.overflow='hidden'; });
     // mouse drag-to-scroll (keeps working outside the strip)
     var down = false, sx = 0, sl = 0;
     box.addEventListener('pointerdown', function(e){ if(e.pointerType!=='mouse') return; e.preventDefault();
