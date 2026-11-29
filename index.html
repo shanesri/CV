@@ -514,6 +514,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .cg-col p{font-size:14.5px;color:var(--muted);line-height:1.6;margin:0;}
   .cg-col{border-top:1px solid var(--ink);padding-top:14px;}
   @media(max-width:900px){.cg-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.cg-stat:nth-child(3){border-left:0;padding-left:0;}.cg-stat:nth-child(n+3){border-top:1px solid var(--hair);}.cg-cols{grid-template-columns:1fr;gap:22px;}}
+
+  .cg-shots{display:flex;gap:8px;overflow-x:auto;margin-top:14px;scrollbar-width:none;cursor:grab;}
+  .cg-shots::-webkit-scrollbar{display:none;}
+  .cg-shots:empty{display:none;}
+  .cg-shots.grabbing{cursor:grabbing;}
+  .cg-shot{flex:none;height:132px;border:1px solid var(--hair);background:var(--bg2);padding:0;cursor:zoom-in;position:relative;}
+  .cg-shot img{height:100%;width:auto;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;}
+  .cg-shot:hover{border-color:var(--ink);}
+  .cg-cols .cg-shot{height:150px;}
+  .cg-ph{flex:none;width:150px;height:132px;border:1.5px dashed var(--faint);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--faint);padding:8px;line-height:1.4;}
+  .cg-lb{position:fixed;inset:0;z-index:200;background:rgba(17,17,17,.94);display:none;align-items:center;justify-content:center;}
+  .cg-lb.on{display:flex;}
+  .cg-lb img{max-width:min(92vw,1400px);max-height:84vh;display:block;background:#fff;}
+  .cg-lb button{position:absolute;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;font-family:var(--mono);font-size:14px;width:44px;height:44px;cursor:pointer;}
+  .cg-lb button:hover{background:var(--accent);border-color:var(--accent);}
+  .cg-lb .x{top:18px;right:18px;} .cg-lb .pv{left:18px;top:50%;} .cg-lb .nx{right:18px;top:50%;}
+  .cg-lb .ct{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-family:var(--mono);font-size:12px;}
   @media(prefers-reduced-motion:reduce){
     .hero-grid i,.hero-name .ln>span,.hero-copy,.hero-id-tenure .dot{animation:none!important;}
     .sx-js .section-head h2{color:var(--ink);}
@@ -586,10 +603,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="lead-c">Executive, Cross-Border Trading at CGS International Securities (Thailand), since May 2026. What the work looks like in numbers.</p>
 
     <div class="cg-stats">
-      <div class="cg-stat"><b class="cg-num" data-per="day" data-rate="2">0</b><span class="cg-lbl">Stock picks</span><span class="cg-sub">Thai one-pagers on US &amp; HK stocks from CGSI and Raymond James research</span></div>
-      <div class="cg-stat"><b class="cg-num" data-per="day" data-rate="2">0</b><span class="cg-lbl">In Focus posts</span><span class="cg-sub">Single-stock news catalysts, fact-checked against live sources</span></div>
-      <div class="cg-stat"><b class="cg-num" data-per="day" data-rate="1">0</b><span class="cg-lbl">AI-powered Notes</span><span class="cg-sub">Daily macro &amp; market explainer for retail investors</span></div>
-      <div class="cg-stat"><b class="cg-num" data-per="week" data-rate="1">0</b><span class="cg-lbl">Product research</span><span class="cg-sub">Stock Battle, Monthly ETF picks, Weekly Offshore E-Bond, CBT Share</span></div>
+      <div class="cg-stat"><b class="cg-num" data-per="day" data-rate="2">0</b><span class="cg-lbl">Stock picks</span><span class="cg-sub">Thai one-pagers on US &amp; Hong Kong stocks from CGSI and Raymond James research</span></div>
+      <div class="cg-stat"><b class="cg-num" data-per="day" data-rate="2">0</b><span class="cg-lbl">In Focus posts</span><span class="cg-sub">Single-stock news catalysts, fact-checked against live sources</span><div class="cg-shots" data-key="infocus"></div></div>
+      <div class="cg-stat"><b class="cg-num" data-per="day" data-rate="1">0</b><span class="cg-lbl">AI-powered Notes</span><span class="cg-sub">Daily macro &amp; market explainer for retail investors</span><div class="cg-shots" data-key="ainotes"></div></div>
+      <div class="cg-stat"><b class="cg-num" data-per="week" data-rate="1">0</b><span class="cg-lbl">Product research</span><span class="cg-sub">Stock Battle, Monthly ETF picks, Weekly Offshore E-Bond, CBT Share</span><div class="cg-shots" data-key="research"></div></div>
     </div>
     <p class="cg-note">Running total, estimated conservatively from average output per working day since 1 May 2026. Updates itself daily.</p>
 
@@ -597,14 +614,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="cg-col">
         <h3><span class="cg-k">Training</span>4 sessions &middot; ~400 attendees</h3>
         <p>Internal training for Investment Consultants and marketing, ~100 per session: CME gold futures, offshore e-bonds, the Australian market, and the AI semiconductor supply chain.</p>
+        <div class="cg-shots" data-key="training"></div>
       </div>
       <div class="cg-col">
         <h3><span class="cg-k">Events</span>Golden Hour seminar</h3>
         <p>Organised a gold-futures seminar covering TFEX and CME gold. Attended global market briefings at LSEG, Nasdaq and Bloomberg.</p>
+        <div class="cg-shots" data-key="events"></div>
       </div>
       <div class="cg-col">
         <h3><span class="cg-k">Platform</span>Launch testing</h3>
         <p>Wrote UAT test scripts for the offshore derivatives service and US extended-hours (Nasdaq 23/5) trading, launching 7 Dec 2026. Back-up writer for the desk&rsquo;s Daily Global Market report.</p>
+        
       </div>
     </div>
   </div>
@@ -1518,7 +1538,7 @@ document.addEventListener('DOMContentLoaded', function(){
 /* ---- Now at CGSI: counters grow with working days, count up on scroll ---- */
 (function(){
   var START = new Date(2026,4,1);          // 1 May 2026
-  var FACTOR = 0.92;                        // conservative: holidays + leave
+  var FACTOR = 0.90;                        // conservative: holidays, leave, busy days
   function workdays(){
     var d = new Date(START), now = new Date(), n = 0;
     while(d <= now){ var w = d.getDay(); if(w>0 && w<6) n++; d.setDate(d.getDate()+1); }
@@ -1544,6 +1564,54 @@ document.addEventListener('DOMContentLoaded', function(){
   if(!('IntersectionObserver' in window)){ nums.forEach(run); return; }
   var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ run(en.target); io.unobserve(en.target); } }); }, {threshold:.4});
   nums.forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+<script>
+/* ---- Now at CGSI: image strips ----------------------------------------
+   Add images: upload files to image/cgsi/<key>/ in the repo, then list the
+   file names below. Open shanesri.com/?edit to see empty slots + paths.     */
+var CGSI_SHOTS = {   // e.g. infocus: ['1.jpg','2.jpg']
+  infocus:   [],
+  ainotes:   [],
+  research:  [],
+  training:  [],
+  events:    []
+};
+(function(){
+  var EDIT = /[?&]edit\b/.test(location.search);
+  var lb = document.createElement('div'); lb.className = 'cg-lb';
+  lb.innerHTML = '<button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&larr;</button><img alt=""><button class="nx" aria-label="Next">&rarr;</button><span class="ct"></span>';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector('img'), lbCt = lb.querySelector('.ct'), cur = [], ci = 0;
+  function show(i){ ci = (i + cur.length) % cur.length; lbImg.src = cur[ci]; lbCt.textContent = (ci+1) + ' / ' + cur.length; }
+  function close(){ lb.classList.remove('on'); document.body.style.overflow=''; }
+  lb.querySelector('.x').onclick = close;
+  lb.querySelector('.pv').onclick = function(e){ e.stopPropagation(); show(ci-1); };
+  lb.querySelector('.nx').onclick = function(e){ e.stopPropagation(); show(ci+1); };
+  lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+  addEventListener('keydown', function(e){ if(!lb.classList.contains('on')) return;
+    if(e.key==='Escape') close(); if(e.key==='ArrowLeft') show(ci-1); if(e.key==='ArrowRight') show(ci+1); });
+
+  document.querySelectorAll('.cg-shots').forEach(function(box){
+    var key = box.getAttribute('data-key'), files = CGSI_SHOTS[key] || [];
+    var urls = files.map(function(f){ return /^https?:/.test(f) ? f : 'image/cgsi/' + key + '/' + f; });
+    if(!urls.length){
+      if(EDIT) box.innerHTML = [1,2,3].map(function(n){ return '<div class="cg-ph">image/cgsi/'+key+'/'+n+'.jpg</div>'; }).join('');
+      return;
+    }
+    box.innerHTML = urls.map(function(u,i){ return '<button class="cg-shot" data-i="'+i+'" aria-label="Open image '+(i+1)+'"><img src="'+u+'" alt="" loading="lazy"></button>'; }).join('');
+    var moved = false;
+    box.addEventListener('click', function(e){ var b = e.target.closest('.cg-shot'); if(!b || moved) return;
+      cur = urls; show(+b.getAttribute('data-i')); lb.classList.add('on'); document.body.style.overflow='hidden'; });
+    // mouse drag-to-scroll (keeps working outside the strip)
+    var down = false, sx = 0, sl = 0;
+    box.addEventListener('pointerdown', function(e){ if(e.pointerType!=='mouse') return; e.preventDefault();
+      down = true; moved = false; sx = e.clientX; sl = box.scrollLeft; box.classList.add('grabbing'); });
+    addEventListener('pointermove', function(e){ if(!down) return; var dx = e.clientX - sx;
+      if(Math.abs(dx) > 4) moved = true; box.scrollLeft = sl - dx; });
+    addEventListener('pointerup', function(){ if(down){ down = false; box.classList.remove('grabbing'); setTimeout(function(){ moved = false; }, 0); } });
+  });
 })();
 </script>
 </body>
