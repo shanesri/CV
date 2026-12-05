@@ -796,7 +796,7 @@ const SKILL_REGISTRY = {
   'Financial Modelling':'finance','Corporate Investment Analyst':'finance','Global Macro Finance':'finance',
   'Economic Analysis':'finance','Cross-Border Trading':'finance','Asset Valuation':'finance',
   'Financial Analysis':'finance','Investment Tools':'finance','Ethical Standards':'finance',
-  'Investment Planning':'finance','Financial Advisory':'finance','Global Equities':'finance','Research Synthesis':'finance','Global Macro':'finance','Multi-Asset Products':'finance','Offshore Investment':'finance','Trading Platforms':'finance','DeFi':'finance',
+  'Investment Planning':'finance','Financial Advisory':'finance','Global Equities':'finance','Research Synthesis':'finance','Global Macro':'finance','Multi-Asset Products':'finance','Offshore Investment':'finance','Trading Platforms':'finance','DeFi':'finance','Technical Analysis':'finance','Chart Patterns':'finance','Trading Psychology':'finance',
   // Quantitative & Technical Tools
   'Python':'quant','SQL':'quant','R':'quant','Data Analysis':'quant','Data Visualization':'quant',
   'Quantitative Analysis':'quant','Quantitative Problem-Solving':'quant','Quantitative Methods':'quant',
@@ -906,6 +906,14 @@ const CARDS = [
     certLink:{href:`${IMG}/cert/FPI.jpg`, title:'Download Credential', label:'Download Credential'},
     skillTags:['Global Equities','Offshore Investment'],
     description:'A specialist qualification (การลงทุนในหลักทรัพย์ต่างประเทศ) covering the rules and mechanics of investing in foreign securities — directly tied to my cross-border trading work.' },
+
+  { id:'cert-nyif-ta', type:'certificate',
+    headline:'Trading - Fundamentals of Technical Analysis',
+    subheadline:'New York Institute of Finance (NYIF) via edX', date:'Dec 2026',
+    certLink:{href:'https://courses.edx.org/certificates/e152f7f0883b42228947793ada8b6248', title:'Verify Certificate (edX)'},
+    descriptionImages:[`${IMG}/cert/NYIF.png`,`${IMG}/cert/NYIF-TA.png`],
+    skillTags:['Technical Analysis','Chart Patterns','Trading Psychology'],
+    description:'Verified certificate (ITA.PC1x) from NYIF, taught by Michael Carr, CMT. The course treats technical analysis as a stand-alone method or as a complement to fundamental analysis.<br><br>Modules covered: why technical analysis works and its link to supply and demand; building and reading charts; chart patterns; technical indicators and how to test them objectively; relative strength (incl. combining it with fundamentals); technical theories such as Dow theory, cycles, Elliott wave, Fibonacci and intermarket analysis; and the psychology of trading.' },
 
   { id:'edu-ku', type:'education',
     headline:"Bachelor's Degree, Aerospace Engineering",
@@ -1157,7 +1165,10 @@ function renderExperience(){
   }).join('');
 }
 function renderCertifications(){
-  const items = byType('certificate');
+  /* Top cards first (shown before "Show all"); the rest keep their listed order */
+  const CERT_RANK = ['edu-cfa','cert-ip','cert-nyif-ta','cert-fpi','pf-gda','cert-en'];
+  const rk = c => { const i = CERT_RANK.indexOf(c.id); return i < 0 ? 99 : i; };
+  const items = byType('certificate').map((c,i)=>({c,i})).sort((a,b)=> rk(a.c)-rk(b.c) || a.i-b.i).map(x=>x.c);
   document.getElementById('certifications-container').innerHTML = items.map((c,idx) => {
     const img = (c.descriptionImages && c.descriptionImages[0]) || '';
     const meta = c.subheadline ? `${esc(c.subheadline)}${c.date?` &middot; ${esc(c.date)}`:''}` : (c.date?esc(c.date):'');
