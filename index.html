@@ -317,12 +317,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .pc-info .desc{color:var(--muted);font-size:14.5px;line-height:1.65;margin:0;}
   .pc-info .chips{margin-top:16px;}
   .pc-info .ctas{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;gap:10px;}
-  .pc-nav{position:absolute;top:50%;z-index:6;width:52px;height:78px;border-radius:16px;background:color-mix(in srgb,var(--bg2) 86%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--hair));color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .2s,color .2s,transform .2s,opacity .2s,background .2s;}
-  .pc-nav:hover{border-color:var(--accent);color:#0b0e12;background:var(--accent);animation:none;transform:translateY(-50%) scale(1.1);}
-  .pc-nav.prev{left:2px;animation:navPulseL 2.2s ease-in-out infinite;}
-  .pc-nav.next{right:2px;animation:navPulseR 2.2s ease-in-out infinite;}
-  @keyframes navPulseL{0%,100%{transform:translateY(-50%) translateX(0);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent);}50%{transform:translateY(-50%) translateX(-5px);box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 0%,transparent);}}
-  @keyframes navPulseR{0%,100%{transform:translateY(-50%) translateX(0);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent);}50%{transform:translateY(-50%) translateX(5px);box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 0%,transparent);}}
+  .pc-nav{position:absolute;top:50%;z-index:6;width:52px;height:78px;border-radius:16px;background:color-mix(in srgb,var(--bg2) 86%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--hair));color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 40%,transparent);transform:translateY(-50%);transition:border-color .2s,color .2s,opacity .2s,background .2s;}
+  .pc-nav:hover{border-color:var(--accent);color:#0b0e12;background:var(--accent);animation:none;}
+  .pc-nav.prev{left:2px;}
+  .pc-nav.next{right:2px;}
   .pc-nav[disabled]{opacity:0;pointer-events:none;}
   @media(prefers-reduced-motion:reduce){.pc-nav{animation:none!important;}}
   @media(max-width:760px){.pcarousel{padding:0 6px;}.pc-nav{width:42px;height:62px;font-size:23px;top:42vw;}.pc-nav.prev{left:2px;}.pc-nav.next{right:2px;}}
@@ -580,13 +578,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="container hero-inner">
 <h1 class="hero-name"><span class="ln"><span>Rattapon</span></span><span class="ln"><span>Sriphathoorat</span></span><span class="ln acc"><span>Shane</span></span></h1>
 <div class="hero-copy">
-<h2 class="hero-welcome">Hello, welcome to my Curriculum Vitae (CV)</h2>
+<h2 class="hero-welcome">Hello, welcome to my Portfolio</h2>
 <div class="hero-id">
 <div class="hero-id-main"><span class="hero-id-role">Executive &middot; Cross-Border Trading</span><span class="hero-id-co">CGS International (Thailand)</span></div>
 <div class="hero-id-tenure"><span class="dot"></span>With the desk for&nbsp;<b id="tenure-val">calculating&hellip;</b></div>
 </div>
 <p class="hero-role">Passed CFA Program (all 3 levels) &middot; Global Macro focus</p>
-<p class="lead">This Online CV is a comprehensive look at my work, projects, and portfolio all in one place. You can reach me via the &ldquo;Contact&rdquo; section at the bottom of the page.</p>
+<p class="lead">This online portfolio is a comprehensive look at my work and projects all in one place. You can reach me via the &ldquo;Contact&rdquo; section at the bottom of the page.</p>
 </div>
 </div>
 <div id="player" class="player">
